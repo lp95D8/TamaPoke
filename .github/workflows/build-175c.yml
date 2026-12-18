@@ -10,11 +10,13 @@ jobs:
       - name: Install tools
         run: |
           sudo apt-get update && sudo apt-get install -y python3-pip curl
-          curl -fsSL https://githubusercontent.com | sh
+          CLI_URL="https://githubusercontent.com"
+          ESP_URL="https://github.io"
+          curl -fsSL "$CLI_URL" | sh
           sudo mv bin/arduino-cli /usr/local/bin/
           arduino-cli config init
-          arduino-cli core update-index --additional-urls https://github.io
-          arduino-cli core install esp32:esp32 --additional-urls https://github.io
+          arduino-cli core update-index --additional-urls "$ESP_URL"
+          arduino-cli core install esp32:esp32 --additional-urls "$ESP_URL"
           arduino-cli lib install "GFX Library for Arduino" "SensorLib" "XPowersLib" "U8g2"
       - name: Build 1.75C & Sprites
         run: |
